@@ -7,7 +7,7 @@
 // ================================================================
 if (session_status() === PHP_SESSION_NONE) session_start();
 $role = $_SESSION['role'] ?? 'guest';
-$nama = $_SESSION['nama'] ?? '';
+$name = $_SESSION['name'] ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -53,7 +53,7 @@ $nama = $_SESSION['nama'] ?? '';
         <p>"Speak your truth, you are not voiceless"</p>
         <?php if ($role !== 'guest'): ?>
     <p style="margin-top: 12px; font-size: 0.9em; opacity: 0.6;">
-        Welcome back, <?php echo htmlspecialchars($nama); ?>
+        Welcome back, <?php echo htmlspecialchars($name); ?>
     </p>
 
     <?php if ($role === 'judge' && ($_SESSION['judgeStatus'] ?? '') === 'pending'): ?>

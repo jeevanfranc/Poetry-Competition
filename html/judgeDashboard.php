@@ -48,7 +48,7 @@ while ($row = $result->fetch_assoc()) {
     <div class="dashboard-header">
         <div>
             <h1>Student List</h1>
-            <p class="welcome">Welcome, <?php echo htmlspecialchars($_SESSION['nama']); ?></p>
+            <p class="welcome">Welcome, <?php echo htmlspecialchars($_SESSION['name']); ?></p>
         </div>
         <!-- Live search — filters table rows in JS, no page reload -->
         <div class="search-box">
@@ -94,7 +94,7 @@ while ($row = $result->fetch_assoc()) {
                                 <!-- Pass username + current mark to the modal via data attributes -->
                                 <button class="edit-btn"
                                         data-username="<?php echo htmlspecialchars($student['usernamePeserta']); ?>"
-                                        data-nama="<?php echo htmlspecialchars($student['namaPeserta']); ?>"
+                                        data-name="<?php echo htmlspecialchars($student['namaPeserta']); ?>"
                                         data-marks="<?php echo $student['userMarks']; ?>"
                                         onclick="openEditModal(this)">
                                     <i class="fa fa-pen"></i> Enter Marks

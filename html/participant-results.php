@@ -18,7 +18,7 @@ $stmt->execute();
 $row = $stmt->get_result()->fetch_assoc();
 
 // Fallback if somehow the query returns nothing
-$nama   = $row['namaPeserta'] ?? 'Unknown';
+$name   = $row['namaPeserta'] ?? 'Unknown';
 $marks  = $row['userMarks']   ?? 0;
 
 // Cap the bar at 100% even if marks exceed 100
@@ -189,7 +189,7 @@ if ($barWidth >= 75) {
 
         <div class="info-row">
             <span class="info-label"><i class="fa fa-id-card"></i> Name</span>
-            <span class="info-value"><?php echo htmlspecialchars($nama); ?></span>
+            <span class="info-value"><?php echo htmlspecialchars($name); ?></span>
         </div>
 
         <div class="score-section">

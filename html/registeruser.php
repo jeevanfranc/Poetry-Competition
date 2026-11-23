@@ -25,9 +25,9 @@
 
         <!-- Role selection: card-style toggle buttons -->
         <div class="role-selection animate__animated animate__fadeInDown">
-            <label class="role-card" id="card-peserta">
-                <input type="radio" name="role" value="peserta" checked
-                       onchange="toggleFields('peserta')">
+            <label class="role-card" id="card-participant">
+                <input type="radio" name="role" value="participant" checked
+                       onchange="toggleFields('participant')">
                 <i class="fa fa-user-graduate"></i>
                 <span>Student</span>
             </label>
@@ -48,28 +48,28 @@
         <!-- Common fields -->
         <div class="textbox">
             <i class="fa fa-user" aria-hidden="true"></i>
-            <input type="text" placeholder="Enter Name" name="namaPeserta"
+            <input type="text" placeholder="Enter Name" name="participantName"
                    class="animate__animated animate__fadeInDown"
                    minlength="2" maxlength="50" required>
         </div>
 
         <div class="textbox">
             <i class="fa fa-at" aria-hidden="true"></i>
-            <input type="text" placeholder="Enter Username" name="usernamePeserta"
+            <input type="text" placeholder="Enter Username" name="participantUsername"
                    class="animate__animated animate__fadeInDown"
                    minlength="4" maxlength="50" required>
         </div>
 
         <div class="textbox">
             <i class="fa fa-lock" aria-hidden="true"></i>
-            <input type="password" placeholder="Password" name="kataLaluanPeserta"
+            <input type="password" placeholder="Password" name="participantPassword"
                    class="animate__animated animate__fadeInDown"
                    id="passwordField" required>
         </div>
 
         <div class="textbox">
             <i class="fa fa-lock" aria-hidden="true"></i>
-            <input type="password" placeholder="Confirm Password" name="ComKataLaluanPeserta"
+            <input type="password" placeholder="Confirm Password" name="confirmParticipantPassword"
                    class="animate__animated animate__fadeInDown"
                    id="confirmPasswordField" required>
         </div>
@@ -78,14 +78,14 @@
         <div id="extraFields">
             <div class="textbox">
                 <i class="fa fa-envelope" aria-hidden="true"></i>
-                <input type="email" placeholder="Enter Email" name="emelPeserta"
+                <input type="email" placeholder="Enter Email" name="participantEmail"
                        class="animate__animated animate__fadeInDown"
                        id="emailInput" required>
             </div>
 
             <div class="textbox">
                 <i class="fa fa-calendar" aria-hidden="true"></i>
-                <input type="number" placeholder="Enter Age" name="umurPeserta"
+                <input type="number" placeholder="Enter Age" name="participantAge"
                        class="animate__animated animate__fadeInDown"
                        id="ageInput" min="5" max="120" required>
             </div>

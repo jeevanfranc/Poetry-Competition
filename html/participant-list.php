@@ -59,7 +59,7 @@ function changeInput(index){
     document.getElementById('id02').style.display='block';
 
     var ic = document.getElementById('username');
-    var nama = document.getElementById('nama');
+    var name = document.getElementById('name');
     var pass = document.getElementById('pass');
     var OriNoIC = document.getElementById('OriNoUser');
     var mark = document.getElementById('mark');
@@ -69,13 +69,13 @@ function changeInput(index){
     var tr = table.getElementsByTagName("tr");
 
     ictd = tr[index].getElementsByTagName("td")[1];
-    namatd = tr[index].getElementsByTagName("td")[2];
+    nameTableCell = tr[index].getElementsByTagName("td")[2];
     passtd = tr[index].getElementsByTagName("td")[3];
     OriNoICtd = tr[index].getElementsByTagName("td")[1];
     marktd = tr[index].getElementsByTagName("td")[4];
     
     ic.value = ictd.textContent || ictd.innerText;
-    nama.value = namatd.textContent || namatd.innerText;
+    name.value = nameTableCell.textContent || nameTableCell.innerText;
     pass.value = passtd.textContent || passtd.innerText;
     OriNoIC.value = OriNoICtd.textContent || OriNoICtd.innerText;
     mark.value = marktd.textContent || marktd.innerText;
@@ -163,9 +163,9 @@ function myFunction() {
   <form class="modal-content animate" action="../php/processAdminDaftarPeserta.php" method="post">
 
     <div class="container">
-            <input type="text" placeholder="Name" name = "namaPeserta" required>
-            <input type="text" placeholder="Username" name = "usernamePeserta" minlength = 12 maxlength = 12 required>
-            <input type="text" placeholder="Password" name = "kataLaluanPeserta" required>
+            <input type="text" placeholder="Name" name = "participantName" required>
+            <input type="text" placeholder="Username" name = "participantUsername" minlength = 12 maxlength = 12 required>
+            <input type="text" placeholder="Password" name = "participantPassword" required>
             <button type = "submit" id = "abc">Add Student</button>
                     
 
@@ -182,10 +182,10 @@ function myFunction() {
   <form class="modal-content animate" action="../php/processEditPeserta.php" method="post">
 
     <div class="container">
-          <input type="text" placeholder="usernamePeserta" id="ic" name = "usernamePeserta" minlength = 4 maxlength = 12 required>
-            <input type="text" placeholder="Name" id="nama" name = "namaPeserta" required>
-            <input type="text" placeholder="Kata Laluan" id="pass" name = "kataLaluanPeserta" minlength = 6 maxlength = 12 required>
-            <input type="text" placeholder="Markah" id="mark" name = "MarkahPeserta" required>
+          <input type="text" placeholder="usernamePeserta" id="ic" name = "participantUsername" minlength = 4 maxlength = 12 required>
+            <input type="text" placeholder="Name" id="name" name = "participantName" required>
+            <input type="text" placeholder="Kata Laluan" id="pass" name = "participantPassword" minlength = 6 maxlength = 12 required>
+            <input type="text" placeholder="Markah" id="mark" name = "participantMarks" required>
             <input type="hidden" id = "OriNoUser" name="OriNoUser" minlength = 4 maxlength = 12 required>
             <button type = "submit" id = "abc">Edit Information</button>
                 

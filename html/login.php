@@ -25,14 +25,14 @@
 
         <div class="textbox">
             <i class="fa fa-user" aria-hidden="true"></i>
-            <input type="text" placeholder="Enter Username" name="usernamePeserta"
+            <input type="text" placeholder="Enter Username" name="participantUsername"
                    class="animate__animated animate__fadeInDown"
                    minlength="4" maxlength="50" required>
         </div>
 
         <div class="textbox">
             <i class="fa fa-lock" aria-hidden="true"></i>
-            <input type="password" placeholder="Password" name="kataLaluanPeserta"
+            <input type="password" placeholder="Password" name="participantPassword"
                    class="animate__animated animate__fadeInDown" required>
         </div>
 

@@ -1,7 +1,7 @@
 <?php
 if (session_status() === PHP_SESSION_NONE) session_start();
 $role = $_SESSION['role'] ?? 'guest';
-$nama = $_SESSION['nama'] ?? '';
+$name = $_SESSION['name'] ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="en">
