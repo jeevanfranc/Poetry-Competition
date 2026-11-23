@@ -14,7 +14,7 @@ $nama = $_SESSION['nama'] ?? '';
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pertandingan Mendeklamasikan Sajak</title>
+    <title>Poetry Reciting Competition</title>
     <link rel="stylesheet" href="../css/intro.css">
 </head>
 <body>
@@ -24,7 +24,7 @@ $nama = $_SESSION['nama'] ?? '';
         <li class="active"><a href="../html/intro.php">Home</a></li>
         <li><a href="../html/aboutus.php">About Us</a></li>
         <?php if ($role === 'student'): ?>
-            <li><a href="../html/loginindexpeserta.php">My Results</a></li>
+            <li><a href="../html/participant-results.php">My Results</a></li>
             <li><a href="../php/logout.php">Log Out</a></li>
 
         <?php elseif ($role === 'judge'): ?>
@@ -49,32 +49,30 @@ $nama = $_SESSION['nama'] ?? '';
 
 <header>
     <div>
-        <h1>Pertandingan Mendeklamasikan Sajak</h1>
+        <h1>Poetry Reciting Competition</h1>
         <p>"Speak your truth, you are not voiceless"</p>
         <?php if ($role !== 'guest'): ?>
-            <!-- Personalised greeting for logged-in users -->
-            <p style="margin-top: 12px; font-size: 0.9em; opacity: 0.6;">
-                Welcome back, <?php echo htmlspecialchars($nama); ?>
-            </p>
-        <?php endif; ?>
-        <?php if ($role === 'judge' && ($_SESSION['judgeStatus'] ?? '') === 'pending'): ?>
-            <div style="
-                max-width: 500px;
-                margin: 0 auto 40px;
-                background: rgba(255,193,7,0.12);
-                border: 1px solid rgba(255,193,7,0.4);
-                border-radius: 8px;
-                padding: 14px 20px;
-                text-align: center;
-                color: #ffe082;
-                font-family: sans-serif;
-                font-size: 0.88rem;
-            ">
-                ⏳ Welcome, <?php echo htmlspecialchars($nama); ?>. Your judge account is currently
-                <strong>pending admin approval</strong>. You'll receive access to the judge
-                dashboard once approved.
-            </div>
-        <?php endif; ?>
+    <p style="margin-top: 12px; font-size: 0.9em; opacity: 0.6;">
+        Welcome back, <?php echo htmlspecialchars($nama); ?>
+    </p>
+
+    <?php if ($role === 'judge' && ($_SESSION['judgeStatus'] ?? '') === 'pending'): ?>
+        <div style="
+            margin-top: 16px;
+            background: rgba(255,193,7,0.12);
+            border: 1px solid rgba(255,193,7,0.4);
+            border-radius: 8px;
+            padding: 12px 20px;
+            color: #ffe082;
+            font-size: 0.82rem;
+            font-family: sans-serif;
+            letter-spacing: 0.02em;
+        ">
+            ⏳ Your judge account is <strong>pending admin approval</strong>.
+            You will gain access to the judge dashboard once approved.
+        </div>
+    <?php endif; ?>
+    <?php endif; ?>
     </div>
 </header>
 

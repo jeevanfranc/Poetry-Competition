@@ -3,7 +3,7 @@
 // adminDashboard.php — Admin panel for judge approvals
 // ================================================================
 require_once '../php/sessionGuard.php';
-guardSession('admin');
+guardSession('admin');  
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -184,7 +184,9 @@ guardSession('admin');
             color: #e57373;
         }
 
-        .btn-approve:hover, .btn-reject:hover { opacity: 0.75; }
+        .btn-approve:hover, .btn-reject:hover { 
+            opacity: 0.75; 
+        }
 
         /* ── Empty state ─────────────────────────────────────── */
         .empty {
@@ -312,8 +314,9 @@ function updateJudge(id, newStatus) {
         background: '#2a1a08',
         color: '#f0e6d3',
         confirmButtonColor: newStatus === 'approved' ? '#4caf50' : '#f44336',
+        // SweetAlert2 produces the result object
     }).then(result => {
-        if (!result.isConfirmed) return;
+        if (!result.isConfirmed) return; // User cancelled or clicked outside the popup. Sweet Alert2 handles this internally by returning an object where isConfirmed is true if the user clicked the confirm button, and false if they cancelled or clicked outside. This allows us to easily check the user's action without needing to manually handle click events on the buttons.
 
         fetch('../php/updateJudgeStatus.php', {
             method: 'POST',

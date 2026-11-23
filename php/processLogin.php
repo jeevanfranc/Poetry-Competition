@@ -45,7 +45,7 @@ if ($res->num_rows === 1) {
         $_SESSION['role']     = 'student';
         echo json_encode([
             'status' => 'success',  
-            'url'    => '../html/loginindexpeserta.php'  // student dashboard
+            'url'    => '../html/participant-results.php'  // student dashboard
         ]);
         exit;
     }

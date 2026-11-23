@@ -15,7 +15,7 @@
     <ul>
         <li><a href="../html/intro.php">Home</a></li>
         <li><a href="../html/aboutus.php">About Us</a></li>
-        <li><a href="../html/daftarpeserta.php">Register</a></li>
+        <li><a href="../html/registeruser.php">Register</a></li>
     </ul>
 </nav>
 

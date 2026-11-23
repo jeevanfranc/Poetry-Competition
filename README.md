@@ -8,7 +8,7 @@ A web-based poetry recitation competition management system built with PHP and M
 
 - Student registration and login
 - Judge registration with pending approval flow
-- Admin panel to approve or reject judge applications
+- Admins that approve or reject judge applications
 - Students can view their own competition results
 - Judges can enter and update marks per student
 - Contact form with messages saved to the database
@@ -37,7 +37,7 @@ kerja kursus/
 │   ├── login.php           → Login page (all roles)
 │   ├── registeruser.php    → Registration (student + judge)
 │   ├── aboutus.php         → Contact form
-│   ├── loginindexpeserta.php → Student results dashboard
+│   ├── participant-results.php → Student results dashboard
 │   ├── judgeDashboard.php  → Judge marks entry
 │   └── adminDashboard.php  → Admin judge approval panel
 │
@@ -73,8 +73,8 @@ kerja kursus/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/kerja-kursus.git
-cd kerja-kursus
+git clone https://github.com/jeevanfrancis69/Poetry-Competition.git
+cd Poetry-Competition
 ```
 
 ### 2. Place in your server root
@@ -84,13 +84,15 @@ cd kerja-kursus
 cp -r . /var/www/html/kerja\ kursus/
 ```
 
+# Peserta = Contestant (translation from Malay), Kerja Kursus = Coursework
+
 ### 3. Create the database
 
 Open phpMyAdmin and create a database called `dbsajak`, then run the following SQL:
 
 ```sql
 CREATE TABLE user (
-    usernamePeserta VARCHAR(50)  NOT NULL PRIMARY KEY,
+    usernamePeserta VARCHAR(50)  NOT NULL PRIMARY KEY, 
     namaPeserta     VARCHAR(50)  NOT NULL,
     kataLaluanPeserta VARCHAR(255) NOT NULL,
     umurPeserta     INT          NOT NULL,

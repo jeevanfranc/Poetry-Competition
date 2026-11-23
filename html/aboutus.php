@@ -21,7 +21,7 @@ $nama = $_SESSION['nama'] ?? '';
         <li class="active"><a href="../html/aboutus.php">About Us</a></li>
 
         <?php if ($role === 'student'): ?>
-            <li><a href="../html/loginindexpeserta.php">My Results</a></li>
+            <li><a href="../html/participant-results.php">My Results</a></li>
             <li><a href="../php/logout.php">Log Out</a></li>
 
         <?php elseif ($role === 'judge'): ?>

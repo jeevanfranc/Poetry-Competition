@@ -1,6 +1,6 @@
 <?php
 // ================================================================
-// loginindexpeserta.php — Student results page
+// participant-results.php — Student results page
 // ================================================================
 require_once '../php/sessionGuard.php';
 guardSession('student'); // Redirects to login if not a logged-in student
@@ -171,7 +171,7 @@ if ($barWidth >= 75) {
 
 <nav>
     <ul>
-        <li class="active"><a href="../html/loginindexpeserta.php">My Results</a></li>
+        <li class="active"><a href="../html/participant-results.php">My Results</a></li>
         <li><a href="../html/intro.php">Home</a></li>
         <li><a href="../html/aboutus.php">About Us</a></li>
         <li><a href="../php/logout.php">Log Out</a></li>

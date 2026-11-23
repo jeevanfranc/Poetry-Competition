@@ -31,7 +31,7 @@ function guardSession($requiredRole = null) {
     // Logged in but wrong role — send to their own dashboard
     if ($requiredRole !== null && $_SESSION['role'] !== $requiredRole) {
         if ($_SESSION['role'] === 'student') {
-            header('Location: ../html/loginindexpeserta.php');
+            header('Location: ../html/participant-results.php');
         } elseif ($_SESSION['role'] === 'judge') {
             header('Location: ../html/judgeDashboard.php');
         } else {

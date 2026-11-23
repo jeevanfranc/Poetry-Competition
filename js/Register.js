@@ -9,6 +9,7 @@ function toggleFields(role) {
     document.getElementById('card-judge').classList.toggle('active', role === 'judge');
 
     if (role === 'judge') {
+        // Show judge-specific notice
         judgeNotice.style.display = 'block';
     } else {
         judgeNotice.style.display = 'none';
