@@ -5,8 +5,8 @@ require_once "../connect.php";
 
 
 
-$userIn = $_POST['usernamePeserta'] ?? '';
-$passIn = $_POST['kataLaluanPeserta'] ?? '';
+$userIn = $_POST['participantUsername'] ?? '';
+$passIn = $_POST['participantPassword'] ?? '';
 
 
 // DEFINE THE ADMIN
@@ -16,7 +16,7 @@ define('ADMIN_PASSWORD_HASH', '$2y$10$vTMBUvTD5K6Kte3NZRg5fOLc6S4dqhIMPI7yjY80SX
 if ($userIn === ADMIN_USERNAME) {
     if (password_verify($passIn, ADMIN_PASSWORD_HASH)) {
         $_SESSION['username'] = ADMIN_USERNAME;
-        $_SESSION['nama']     = 'Jeevan';
+        $_SESSION['name']     = 'Jeevan';
         $_SESSION['role']     = 'admin';
         echo json_encode([
             'status' => 'success',
@@ -41,11 +41,11 @@ if ($res->num_rows === 1) {
     if (password_verify($passIn, $row['kataLaluanPeserta'])) {
         // Store everything the rest of the site needs about this student
         $_SESSION['username'] = $userIn;
-        $_SESSION['nama']     = $row['namaPeserta'];
+        $_SESSION['name']     = $row['namaPeserta'];
         $_SESSION['role']     = 'student';
         echo json_encode([
             'status' => 'success',  
-            'url'    => '../html/loginindexpeserta.php'  // student dashboard
+            'url'    => '../html/participant-results.php'  // student dashboard
         ]);
         exit;
     }
@@ -71,7 +71,7 @@ if ($resJudge->num_rows === 1) {
         // Correct password — now check approval status
         if ($rowJudge['judgeStatus'] === 'pending') {
             $_SESSION['username']     = $userIn;
-            $_SESSION['nama']         = $rowJudge['judgeName'];
+            $_SESSION['name']         = $rowJudge['judgeName'];
             $_SESSION['role']         = 'judge';
             $_SESSION['judgeStatus']  = 'pending';
             echo json_encode([
@@ -91,7 +91,7 @@ if ($resJudge->num_rows === 1) {
 
         // judgeStatus === 'approved' — grant access
         $_SESSION['username'] = $userIn;
-        $_SESSION['nama']     = $rowJudge['judgeName'];
+        $_SESSION['name']     = $rowJudge['judgeName'];
         $_SESSION['role']     = 'judge';
         $_SESSION['judgeStatus'] = 'approved';
         echo json_encode([

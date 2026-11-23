@@ -5,10 +5,11 @@ function toggleFields(role) {
     const ageInput    = document.getElementById('ageInput');
 
     // Swap active highlight on role cards
-    document.getElementById('card-peserta').classList.toggle('active', role === 'peserta');
+    document.getElementById('card-participant').classList.toggle('active', role === 'participant');
     document.getElementById('card-judge').classList.toggle('active', role === 'judge');
 
     if (role === 'judge') {
+        // Show judge-specific notice
         judgeNotice.style.display = 'block';
     } else {
         judgeNotice.style.display = 'none';
@@ -21,7 +22,7 @@ function toggleFields(role) {
 }
 
 // Set initial active state on page load
-document.getElementById('card-peserta').classList.add('active');
+document.getElementById('card-participant').classList.add('active');
 
 document.getElementById('registerForm').addEventListener('submit', function (e) {
     e.preventDefault();

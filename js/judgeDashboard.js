@@ -24,11 +24,11 @@ function filterTable() {
 // populates the modal fields — no need to read from the table DOM.
 function openEditModal(btn) {
     const username = btn.dataset.username;
-    const nama     = btn.dataset.nama;
+    const name     = btn.dataset.name;
     const marks    = btn.dataset.marks;
 
     document.getElementById('modalTitle').textContent    = 'Enter Marks';
-    document.getElementById('modalSubtitle').textContent = nama + ' (' + username + ')';
+    document.getElementById('modalSubtitle').textContent = name + ' (' + username + ')';
     document.getElementById('modalUsername').value       = username;
     document.getElementById('marksInput').value          = marks > 0 ? marks : '';
 

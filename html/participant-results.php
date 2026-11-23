@@ -1,6 +1,6 @@
 <?php
 // ================================================================
-// loginindexpeserta.php — Student results page
+// participant-results.php — Student results page
 // ================================================================
 require_once '../php/sessionGuard.php';
 guardSession('student'); // Redirects to login if not a logged-in student
@@ -18,7 +18,7 @@ $stmt->execute();
 $row = $stmt->get_result()->fetch_assoc();
 
 // Fallback if somehow the query returns nothing
-$nama   = $row['namaPeserta'] ?? 'Unknown';
+$name   = $row['namaPeserta'] ?? 'Unknown';
 $marks  = $row['userMarks']   ?? 0;
 
 // Cap the bar at 100% even if marks exceed 100
@@ -171,7 +171,7 @@ if ($barWidth >= 75) {
 
 <nav>
     <ul>
-        <li class="active"><a href="../html/loginindexpeserta.php">My Results</a></li>
+        <li class="active"><a href="../html/participant-results.php">My Results</a></li>
         <li><a href="../html/intro.php">Home</a></li>
         <li><a href="../html/aboutus.php">About Us</a></li>
         <li><a href="../php/logout.php">Log Out</a></li>
@@ -189,7 +189,7 @@ if ($barWidth >= 75) {
 
         <div class="info-row">
             <span class="info-label"><i class="fa fa-id-card"></i> Name</span>
-            <span class="info-value"><?php echo htmlspecialchars($nama); ?></span>
+            <span class="info-value"><?php echo htmlspecialchars($name); ?></span>
         </div>
 
         <div class="score-section">
