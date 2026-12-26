@@ -11,10 +11,11 @@ $passIn = $_POST['participantPassword'] ?? '';
 
 // DEFINE THE ADMIN
 define('ADMIN_USERNAME', 'jeevan');
-define('ADMIN_PASSWORD_HASH', '$2y$10$vTMBUvTD5K6Kte3NZRg5fOLc6S4dqhIMPI7yjY80SXDnNmNrQbzHe'); //poetryComp
+define('ADMIN_PASSWORD_HASH', '$2y$10$oeWHVoqXjZTWjJ1SeQNbVuA0rdRDd1YQlbIh9pGOaIvIdvNfu5YRy'); //admin123
 
 if ($userIn === ADMIN_USERNAME) {
     if (password_verify($passIn, ADMIN_PASSWORD_HASH)) {
+        session_regenerate_id(true);
         $_SESSION['username'] = ADMIN_USERNAME;
         $_SESSION['name']     = 'Jeevan';
         $_SESSION['role']     = 'admin';
@@ -39,6 +40,7 @@ $res = $stmt->get_result();
 if ($res->num_rows === 1) {
     $row = $res->fetch_assoc();
     if (password_verify($passIn, $row['kataLaluanPeserta'])) {
+        session_regenerate_id(true);
         // Store everything the rest of the site needs about this student
         $_SESSION['username'] = $userIn;
         $_SESSION['name']     = $row['namaPeserta'];
@@ -70,6 +72,7 @@ if ($resJudge->num_rows === 1) {
 
         // Correct password — now check approval status
         if ($rowJudge['judgeStatus'] === 'pending') {
+            session_regenerate_id(true);
             $_SESSION['username']     = $userIn;
             $_SESSION['name']         = $rowJudge['judgeName'];
             $_SESSION['role']         = 'judge';
@@ -90,6 +93,7 @@ if ($resJudge->num_rows === 1) {
         }
 
         // judgeStatus === 'approved' — grant access
+        session_regenerate_id(true);
         $_SESSION['username'] = $userIn;
         $_SESSION['name']     = $rowJudge['judgeName'];
         $_SESSION['role']     = 'judge';
